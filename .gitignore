@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.count
+.kbtest*
+.pipe_err.txt
+.msgs
+.race
+
+# RP 发版区：私人/机器状态/隔离内容不进仓库
+_quarantine/
+archive/
+_state/
+.obsidian/
+mail/
+*.log
+
+# Repo Wiki 及关联产物：仅本地保留，不共享、不提交、不推送
+.qoder/repowiki/

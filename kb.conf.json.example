@@ -1,0 +1,5 @@
+{
+  "vault": "../vault",
+  "git_dir": "../vault.git",
+  "mail_domain": "kb.local"
+}

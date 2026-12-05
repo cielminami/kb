@@ -1,0 +1,14 @@
+#!/bin/sh
+# POSIX 启动器：定位自身目录后调 kb.py。
+# 支持两种仓库布局：
+#   A) 仓库根即工具根：   bin/../kb.py
+#   B) 仓库里套一层 kb/： bin/../kb/kb.py
+DIR=$(cd "$(dirname "$0")" && pwd)
+for CAND in "$DIR/../kb.py" "$DIR/../kb/kb.py"; do
+    [ -f "$CAND" ] || continue
+    if command -v py >/dev/null 2>&1; then exec py -3 "$CAND" "$@"; fi
+    if command -v python3 >/dev/null 2>&1; then exec python3 "$CAND" "$@"; fi
+    exec python "$CAND" "$@"
+done
+echo "kb launcher: kb.py not found (tried $DIR/../kb.py and $DIR/../kb/kb.py)" >&2
+exit 127
